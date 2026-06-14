@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Newsreader", Georgia, serif;
+
+  --color-bg: #f5f2eb;
+  --color-surface: #ffffff;
+  --color-line: #e0dcd3;
+  --color-text: #1a1917;
+  --color-muted: #6b6560;
+  --color-accent: #c47d1a;
+  --color-accent-dim: #e8c992;
+
+  --animate-rise: rise 0.8s ease forwards;
+}
+
+.dark {
+  --color-bg: #0c0c0e;
+  --color-surface: #141417;
+  --color-line: #26262b;
+  --color-text: #e7e2d7;
+  --color-muted: #8b867c;
+  --color-accent: #e3a049;
+  --color-accent-dim: #5c4827;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-text font-body text-lg leading-relaxed antialiased;
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--color-line) 40%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 38px 38px;
+  }
+
+  html.dark body {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      #16161a 1px,
+      transparent 0
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .animate-rise {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
