@@ -2,13 +2,13 @@ export const siteConfig = {
   promptHandle: "ajaz@sec",
   promptPath: "~/portfolio",
   name: "Ajaz Ahmed",
-  roleTitle: "Security Operations · Detection Engineering · Hardened Linux",
+  roleTitle: "Detection Engineering · Security Automation · MDR & AppSec",
   subtitle:
-    "M.Tech Cyber Security candidate (NFSU '27) focused on SIEM risk scoring, tamper-evident logging, and rootless Linux security labs.",
+    "M.Tech Cyber Security candidate (NFSU '27) building SIEM risk scoring, cryptographic log integrity, rootless detection labs, and hardened Linux tooling.",
   thesis:
     "Most of my work lives where security telemetry meets the underlying OS—reducing alert fatigue deterministically, verifying audit integrity against real tamper cases, and documenting both working controls and where they break.",
   location: "Gandhinagar, India",
-  availability: "Open to 2027 Security Operations, Detection Engineering & Cyber Defense roles",
+  availability: "Open to 2027 Detection Engineering, Security Automation, MDR & Product Security roles",
 };
 
 export const navWorkspaces = [
@@ -22,9 +22,9 @@ export const fastfetchRows = [
   { key: "host", value: "nfsu-gandhinagar · m.tech cybersecurity ('27)" },
   { key: "prior", value: "chandigarh-univ · b.e. cse ('24)" },
   { key: "daily_os", value: "arch linux (hyprland / omarchy) · rootless podman" },
-  { key: "focus", value: "wazuh rba · hmac audit chain · snort ids · ufw" },
+  { key: "focus", value: "wazuh rba · hmac audit chain · snort & burp · ufw" },
   { key: "verified", value: "109/109 pytest · 9/9 tamper tests · 6 wazuh + 5 snort rules" },
-  { key: "status", value: "open to 2027 secops / detection internships & fte", highlight: true },
+  { key: "status", value: "open to 2027 detection / mdr / appsec roles", highlight: true },
 ];
 
 export const aboutCopy = {
