@@ -7,7 +7,7 @@ export const flagshipProjects = [
     statusTone: "verified",
     period: "Aug 2026 – Present",
     summary:
-      "Deterministic Python engine transforming noisy Wazuh SIEM alerts into ranked incident queues and bounded [0, 100) entity risk timelines.",
+      "Deterministic 5-stage Python engine transforming noisy SIEM telemetry into ranked incident queues and bounded [0, 100) entity risk timelines.",
     highlights: [
       "Confidence × Impact scoring (v2) separates rule likelihood from asset tier & privileged-account criticality without penalizing clean/unknown CTI.",
       "Target-aware sliding-window correlation collapses 150-alert single-source & rotating-IP brute-force floods into 1 incident (99.3% compression).",
@@ -53,16 +53,16 @@ export const flagshipProjects = [
   },
   {
     id: "tamper-evident-audit-log",
-    title: "Tamper-Evident Audit Log for SIEM Integrity",
+    title: "Tamper-Evident Audit Log (HMAC-SHA256)",
     tag: "CONTROL INTEGRITY",
     statusLabel: "9/9 tamper tests",
     statusTone: "verified",
     period: "May 2026",
     summary:
-      "Keyed HMAC-SHA256 hash chain with signed head+count anchors protecting live Wazuh alerts.json via a 60-second systemd integrity check.",
+      "Keyed HMAC-SHA256 hash chain with signed off-box anchors verifying append-only JSON audit logs via a 60-second systemd integrity check.",
     highlights: [
       "Closes the three classic holes of naive SHA-256 chains: final-record tampering, tail truncation, and forward re-chaining by a key-less writer.",
-      "Mirrors live Wazuh alerts and runs a 60-second systemd check; tamper triggers syslog event -> custom Wazuh rule 100120 (level 13).",
+      "Demonstrated against live SIEM alerts.json via a 60s systemd timer; detected tampering emits syslog triggering custom rule 100120 (level 13).",
       "Explicitly documents its trust boundary around off-box anchor custody and Linux chattr +a append-only attributes.",
     ],
     pipeline: [
@@ -110,13 +110,13 @@ export const flagshipProjects = [
   },
   {
     id: "wazuh-siem-lab",
-    title: "Wazuh SIEM & Snort IDS Rootless Home Lab",
+    title: "Containerized SIEM & Network IDS Detection Lab",
     tag: "DETECTION LAB",
-    statusLabel: "6 Wazuh + 5 Snort rules",
+    statusLabel: "11 custom rules (SIEM + IDS)",
     statusTone: "verified",
     period: "Nov 2025 – Jul 2026",
     summary:
-      "Continuously-monitored multi-endpoint detection environment running Wazuh 4.14.6, Snort IDS, and Kali simulations inside rootless Podman.",
+      "Multi-endpoint detection environment pairing Wazuh 4.14.6, Snort IDS packet inspection, and Kali simulations inside unprivileged rootless Podman.",
     highlights: [
       "Unified host/network visibility: Snort IDS forwards alerts into Wazuh syslog, triggering custom rules 100130/100131 alongside realtime /etc FIM.",
       "Solved rootless container telemetry pitfalls: unprivileged port remapping (1443/5140), rsyslog /var/log/auth.log permissions, and Snort container netns placement.",

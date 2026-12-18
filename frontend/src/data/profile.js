@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Ajaz Ahmed",
   roleTitle: "Detection Engineering · Security Automation · MDR & AppSec",
   subtitle:
-    "M.Tech Cyber Security candidate (NFSU '27) building SIEM risk scoring, cryptographic log integrity, rootless detection labs, and hardened Linux tooling.",
+    "M.Tech Cyber Security candidate (NFSU '27) building deterministic alert scoring, cryptographic log integrity, containerized detection labs, and hardened Linux tooling.",
   thesis:
     "Most of my work lives where security telemetry meets the underlying OS—reducing alert fatigue deterministically, verifying audit integrity against real tamper cases, and documenting both working controls and where they break.",
   location: "Gandhinagar, India",
@@ -22,15 +22,15 @@ export const fastfetchRows = [
   { key: "host", value: "nfsu-gandhinagar · m.tech cybersecurity ('27)" },
   { key: "prior", value: "chandigarh-univ · b.e. cse ('24)" },
   { key: "daily_os", value: "arch linux (hyprland / omarchy) · rootless podman" },
-  { key: "focus", value: "wazuh rba · hmac audit chain · snort & burp · ufw" },
-  { key: "verified", value: "109/109 pytest · 9/9 tamper tests · 6 wazuh + 5 snort rules" },
+  { key: "focus", value: "siem rba · hmac audit chain · snort & burp · ufw" },
+  { key: "verified", value: "109/109 pytest · 9/9 tamper tests · 11 rules · 16 owasp labs" },
   { key: "status", value: "open to 2027 detection / mdr / appsec roles", highlight: true },
 ];
 
 export const aboutCopy = {
   paragraphs: [
     "I'm an M.Tech Cyber Security postgraduate at National Forensic Sciences University (NFSU), Gandhinagar with a B.E. in Computer Science & Engineering. I prefer building verifiable controls over collecting tool names: if a framework, detection rule, or hardening change appears on this page, it runs locally, has tests or packet captures behind it, and documents its failure modes.",
-    "Across daily work I focus on blue-team systems engineering—deterministic SIEM correlation and alert ranking, cryptographic audit integrity around Wazuh alerts, containerized network/host telemetry labs, and strict host firewall plus loopback socket confinement on Linux.",
+    "Across daily work I focus on defensive systems engineering—deterministic SIEM correlation and risk ranking, cryptographic audit-log verification, containerized network/host telemetry labs, and strict host firewall plus loopback socket confinement on Linux.",
   ],
   education: [
     {
