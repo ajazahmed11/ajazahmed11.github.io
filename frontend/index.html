@@ -1,29 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="obsidian">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./src/assets/Screenshot 2026-06-14 235905.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Ajaz Ahmed — Security Operations &amp; Linux Detection</title>
     <meta
       name="description"
-      content="Cybersecurity portfolio of AJAX."
+      content="Portfolio of Ajaz Ahmed — M.Tech Cyber Security (NFSU). Security operations, Wazuh risk-based alerting, tamper-evident audit logging, and hardened Linux systems."
     />
-    <title>AJAZ AHMED - Security Engineer</title>
+    <meta property="og:title" content="Ajaz Ahmed — Security Operations & Linux Detection" />
+    <meta
+      property="og:description"
+      content="Deterministic SIEM prioritization, HMAC audit integrity, rootless detection labs, and documented Linux host hardening."
+    />
+    <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script>
       (function () {
-        const stored = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
-        if (stored === "dark" || (!stored && prefersDark)) {
-          document.documentElement.classList.add("dark");
-        }
+        var valid = ["obsidian", "tokyo", "amber", "paper"];
+        var stored = localStorage.getItem("ajaz-theme");
+        var theme = valid.indexOf(stored) !== -1 ? stored : "obsidian";
+        document.documentElement.setAttribute("data-theme", theme);
       })();
     </script>
   </head>

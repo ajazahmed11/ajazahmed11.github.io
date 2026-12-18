@@ -1,98 +1,33 @@
-# AJAZ — Security Engineering Portfolio
+# Ajaz Ahmed — Security Operations & Detection Portfolio
 
-A single-page portfolio site for **Ajaz Ahmed**, focused on security engineering, Linux, and forensics. Built with React and Vite, styled with Tailwind CSS, and driven by a central data file so content stays easy to update.
+Personal engineering portfolio for **Ajaz Ahmed**, styled around a restrained Linux / Omarchy tiling-window design: `1px` grid discipline, monospace CLI panes paired with crisp project summaries, documented architecture & trust boundaries, live theme switching (`[T]`), and a quick-jump launcher (`/` or `Ctrl+K`).
 
-## Features
-
-- **Single-page layout** — About, Work, Skills, and Contact sections with in-page navigation
-- **Dark / light theme** — Toggle with system preference fallback and persisted choice
-- **Terminal-inspired UI** — Status bar, monospace accents, and scroll-reveal animations
-- **Data-driven content** — Projects, skills, and contact links live in one config file
-
-## Tech Stack
-
-- [React 19](https://react.dev/)
-- [Vite 8](https://vite.dev/)
-- [Tailwind CSS 4](https://tailwindcss.com/)
-- [ESLint](https://eslint.org/)
-
-## Prerequisites
-
-- [Node.js](https://nodejs.org/) **18+** (20 LTS recommended)
-- npm (included with Node.js)
-
-## Installation
-
-1. **Clone the repository** (or download the project) and open the frontend folder:
-
-   ```bash
-   cd frontend
-   ```
-
-2. **Install dependencies**:
-
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**:
-
-   ```bash
-   npm run dev
-   ```
-
-4. Open the URL shown in the terminal (usually `http://localhost:5173`).
-
-## Available Scripts
-
-| Command           | Description                          |
-| ----------------- | ------------------------------------ |
-| `npm run dev`     | Start dev server with hot reload     |
-| `npm run build`   | Build for production (`dist/`)     |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint`    | Run ESLint across the project        |
-
-### Production build
+## Local Development
 
 ```bash
-npm run build
-npm run preview
+cd frontend
+npm install
+npm run dev      # http://127.0.0.1:5173
 ```
 
-The `dist/` folder contains static files you can deploy to any static host (Netlify, Vercel, GitHub Pages, etc.).
+Other scripts:
+- `npm run lint` — ESLint check across `src/`
+- `npm run build` — Production build to `frontend/dist/`
+- `npm run preview` — Preview built bundle locally
 
-## Project Structure
+## Content Editing (`frontend/src/data/`)
 
-```
-frontend/
-├── index.html              # HTML shell, fonts, theme bootstrap
-├── src/
-│   ├── main.jsx            # App entry point
-│   ├── App.jsx             # Root component
-│   ├── index.css           # Global styles & Tailwind
-│   ├── data/
-│   │   └── portfolio.js    # Site copy, projects, skills, links
-│   ├── pages/
-│   │   ├── PortfolioPage.jsx
-│   │   └── sections/       # About, Work, Skills, Contact
-│   ├── components/         # Hero, Footer, cards, theme toggle, etc.
-│   └── context/
-│       └── ThemeProvider.jsx
-└── vite.config.js
-```
+All portfolio copy and entries live in one place:
+- `src/data/profile.js` — Hero title, `fastfetch` sysinfo card, education, contact links
+- `src/data/projects.js` — Flagship projects (pipelines, verified CLI commands, boundaries) & secondary cards
+- `src/data/notes.js` — Condensed incident triage and host hardening logs
+- `src/data/skills.js` — 4-column operational stack matrix
+- `src/data/themes.js` — Live themes (`obsidian`, `tokyo`, `amber`, `paper`) synced with `src/index.css`
 
-## Customization
+## GitHub Pages Deployment (Option A: `https://ajazahmed11.github.io`)
 
-Most visible content is defined in `src/data/portfolio.js`:
+This repository includes `.github/workflows/deploy.yml` configured with `base: "/"` in `frontend/vite.config.js`:
 
-- **Site meta** — title, name, navigation links
-- **Hero & about** — headline and bio text
-- **Projects** — work section entries (title, description, links)
-- **Skills** — grouped skill tags
-- **Contact** — email, GitHub, LinkedIn
-
-Update that file, save, and the site reflects your changes immediately in dev mode.
-
-## License
-
-Private project. All rights reserved unless otherwise noted.
+1. Rename or host this GitHub repository as **`ajazahmed11.github.io`** (`<username>.github.io`).
+2. In the GitHub repository settings, go to **Settings → Pages → Source** and select **GitHub Actions**.
+3. Push to `main` — GitHub Actions installs, lints, builds `frontend/dist/`, and publishes automatically.
